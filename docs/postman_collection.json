@@ -1,0 +1,227 @@
+{
+  "info": {
+    "name": "Digital Banking System",
+    "description": "Sample Postman collection for the Digital Banking System backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "reference",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "NibssByPhoenix Fintech Onboarding",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Your Assigned Bank Name\",\n  \"email\": \"you@example.com\"\n}"
+        },
+        "url": "{{baseUrl}}/api/integrations/nibss/onboard-fintech"
+      }
+    },
+    {
+      "name": "NibssByPhoenix Sandbox Identity",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Jane Okafor\",\n  \"phoneNumber\": \"08033333333\",\n  \"dob\": \"1990-01-01\",\n  \"verificationType\": \"BVN\",\n  \"verificationNumber\": \"12345678902\"\n}"
+        },
+        "url": "{{baseUrl}}/api/integrations/nibss/sandbox-identity"
+      }
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Onboarding",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Jane Okafor\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"Password123!\",\n  \"phoneNumber\": \"+2348033333333\",\n  \"dob\": \"1990-01-01\",\n  \"verificationType\": \"BVN\",\n  \"verificationNumber\": \"12345678902\"\n}"
+        },
+        "url": "{{baseUrl}}/api/onboarding"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ada@example.com\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Create Account",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/accounts/create"
+      }
+    },
+    {
+      "name": "Name Enquiry",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/name-enquiry/7022222222"
+      }
+    },
+    {
+      "name": "Balance",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/accounts/balance"
+      }
+    },
+    {
+      "name": "Intrabank Transfer",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senderAccount\": \"7011111111\",\n  \"recipientAccount\": \"7022222222\",\n  \"amount\": 1000,\n  \"description\": \"Sample intrabank transfer\"\n}"
+        },
+        "url": "{{baseUrl}}/api/transactions/transfer/intrabank"
+      }
+    },
+    {
+      "name": "Interbank Transfer",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senderAccount\": \"7011111111\",\n  \"recipientAccount\": \"1234567890\",\n  \"recipientBankCode\": \"058\",\n  \"amount\": 1000,\n  \"description\": \"Sample interbank transfer\"\n}"
+        },
+        "url": "{{baseUrl}}/api/transactions/transfer/interbank"
+      }
+    },
+    {
+      "name": "Transaction Status",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/transactions/status/{{reference}}"
+      }
+    },
+    {
+      "name": "Transaction History",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/transactions/history?page=1&limit=20&sort=desc"
+      }
+    }
+  ]
+}
